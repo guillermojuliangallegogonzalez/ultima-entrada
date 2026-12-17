@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La última entrada</title>
+  <meta name="description" content="Seis formas de vender la misma entrada a la vez, medidas sobre PostgreSQL.">
+  <meta name="theme-color" content="#0c0f14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2315191f'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23f1e9dc'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23ff5c47'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%23ff5c47'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff5c47'/%3E%3C/svg%3E">
+  <link rel="preload" href="host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cien asientos y mil personas a&nbsp;la&nbsp;vez</h1>
+      <p>Cada punto es alguien que intenta comprar. Abre la venta y mira qué formas de programarla venden el mismo asiento a varias personas.</p>
+    </header>
+
+    <form>
+      <fieldset>
+        <legend>Compradores</legend>
+        <label><input type="radio" name="compradores" value="200"><span>200</span></label>
+        <label><input type="radio" name="compradores" value="1000" checked><span>1.000</span></label>
+        <label><input type="radio" name="compradores" value="3000"><span>3.000</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Servidores</legend>
+        <label><input type="radio" name="servidores" value="1"><span>1</span></label>
+        <label><input type="radio" name="servidores" value="2"><span>2</span></label>
+        <label><input type="radio" name="servidores" value="3" checked><span>3</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Pausa entre mirar y vender</legend>
+        <label><input type="radio" name="pausaMs" value="0"><span>Ninguna</span></label>
+        <label><input type="radio" name="pausaMs" value="2" checked><span>2 ms</span></label>
+        <label><input type="radio" name="pausaMs" value="10"><span>10 ms</span></label>
+      </fieldset>
+      <button class="abrir" type="submit">Abrir la venta</button>
+    </form>
+
+    <ul class="leyenda">
+      <li class="bien">Tiene su asiento</li>
+      <li class="mal">Ha pagado un asiento que no existe</li>
+      <li class="fuera">Se ha quedado sin entrada</li>
+    </ul>
+    <p class="estado" role="status"></p>
+    <section class="ventas" aria-label="Resultados por estrategia"></section>
+  </main>
+  <script type="module" src="venta.js"></script>
+</body>
+</html>

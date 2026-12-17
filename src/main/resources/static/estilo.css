@@ -1,0 +1,64 @@
+@font-face { font-family: 'Host Grotesk'; src: url('host-grotesk.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --noche: #0c0f14;
+  --sala: #151a21;
+  --sala-2: #202731;
+  --tinta: #f1e9dc;
+  --tenue: #aab0b8;
+  --mal: #ff5c47;
+  --mal-texto: #ff8876;
+  --fuera: #38414e;
+  --lado: clamp(18px, 4vw, 60px);
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--noche); -webkit-text-size-adjust: 100%; }
+body { font: 400 18px/1.5 'Host Grotesk', system-ui, sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+main { max-width: 1680px; margin: auto; padding: clamp(36px, 5vw, 76px) var(--lado) 90px; }
+h1, h2 { font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 0.98; letter-spacing: -0.045em; max-width: 13em; }
+header { display: grid; gap: 26px clamp(32px, 5vw, 90px); align-items: end; }
+header p { max-width: 33em; color: var(--tenue); text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 10px; }
+
+form { display: flex; flex-wrap: wrap; align-items: end; gap: 22px 30px; margin-top: clamp(40px, 5vw, 70px); }
+fieldset { border: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; background: var(--sala); border-radius: 99px; position: relative; margin-top: 30px; }
+legend { position: absolute; top: -30px; left: 4px; font-size: 16px; color: var(--tenue); white-space: nowrap; }
+label { position: relative; cursor: pointer; }
+label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+label span { display: grid; place-items: center; min-height: 48px; min-width: 54px; padding: 0 20px; border-radius: 99px; transition: background 0.2s, color 0.2s; }
+label:hover span { background: var(--sala-2); }
+label input:checked + span { background: var(--sala-2); box-shadow: inset 0 0 0 1.5px #f1e9dc66; }
+label input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.abrir { min-height: 56px; padding: 0 32px; border: 0; border-radius: 99px; background: var(--tinta); color: var(--noche); font: 550 18px 'Host Grotesk', system-ui, sans-serif; cursor: pointer; transition: transform 0.5s var(--salida), opacity 0.2s; }
+.abrir:hover { transform: scale(1.03); }
+.abrir:active { transform: scale(0.98); }
+.abrir:disabled { opacity: 0.5; cursor: progress; transform: none; }
+
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 0; margin-top: 44px; list-style: none; color: var(--tenue); font-size: 16px; }
+.leyenda li { display: flex; align-items: center; gap: 10px; }
+.leyenda li::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--tinta); }
+.leyenda .mal::before { background: var(--mal); }
+.leyenda .fuera::before { background: var(--fuera); }
+.estado { min-height: 1.5em; margin: 14px 0 12px; color: var(--mal-texto); }
+.estado:empty { min-height: 0; margin: 10px 0; }
+
+.ventas { display: grid; gap: 14px; }
+article { background: var(--sala); border-radius: 24px; padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 18px; transition: background 0.4s; }
+article.corriendo { background: #1b222b; }
+h2 { font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.03em; }
+article > div > p { margin-top: 10px; color: var(--tenue); font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+canvas { display: block; width: 100%; margin-top: auto; }
+.veredicto { font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.02em; min-height: 2.5em; }
+.veredicto.mal { color: var(--mal-texto); }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-variant-numeric: tabular-nums; }
+dt { color: var(--tenue); font-size: 15px; }
+dd { padding: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+
+@media (min-width: 720px) { .ventas { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { header { grid-template-columns: 1.7fr 1fr; } }
+@media (min-width: 1180px) { .ventas { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
